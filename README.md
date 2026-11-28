@@ -103,6 +103,8 @@ The [65,536-source stress test](bench/stress/README.md) exercises both random re
 
 The [Python comparison with RankOps 0.1.26](bench/rankops/README.md) uses released packages, Borda scoring and the same SciFact list contents. With a prebuilt dense-ID mapping for RankPatch, updating and reading after each progressive delivery took 1.50 µs with the steady strategy and 10.93 µs with RankOps native top-10. RankOps was faster for a cold one-shot merge starting from string IDs. The comparison also checks the two libraries’ different tie-ordering rules.
 
+On a [two-retriever FiQA replay with string IDs](bench/fiqa/README.md), native rankops had the lowest median in all four cases. On the 64-read stream, its top ten matched the canonical tie order on 38 reads. The comparison includes catalog preparation, prepared-catalog results, and a Python score rebuild.
+
 The synthetic matrix covers 18 scenarios. An exact oracle checked 442,368 timed snapshots. The SciFact replay uses actual document order from six retrieval methods and models delivery order. Both measure local reducer work. Neither run measures end-to-end search latency or relevance. [Machine-readable synthetic results](bench/results.csv) · [Replay measurements](replay/measurement.json)
 
 ## Verify
