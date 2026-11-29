@@ -94,6 +94,8 @@ The [65,536-source stress test](bench/stress/README.md) exercises both random re
 
 ## When to choose it
 
+Use RankPatch when a source can replace or withdraw an earlier list and clients need the current winners after each change. For a single final string-ID merge, start with rankops. For exact reciprocal-rank fusion over stable paged cursors, use [RankFence](https://huggingface.co/spaces/pgg-engineering/rankfence) to stop fetching once the winners are certain. [RankSeal](https://huggingface.co/spaces/pgg-engineering/rankseal) also supports weighted RRF and audits unfinished prefixes. The [same-query replay](replay/README.md#stable-pages-and-revised-lists) shows how a later replacement changes what an earlier certificate establishes.
+
 | Workload | Evidence |
 |---|---|
 | Many active sources revise or retract short lists; clients read after each update | RankPatch at 1,024 dilute-overlap sources took 742 ns p50 / 1,482 ns p99 for replacements, and 510 ns / 1,222 ns for retraction or restore. |
